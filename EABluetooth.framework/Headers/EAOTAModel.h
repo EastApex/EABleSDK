@@ -51,108 +51,154 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface EAFileModel : EABaseModel
 
-/// Ota type
-///ota类型
+/// Ota type【ota类型】
 @property(nonatomic,assign) EAOtaRequestType otaType;
 
-/// Bin Indicates the path where the package is stored(binPath or binData just pass one of these values.)
-/// bin包所在路径（binPath 或者 binData 2传一即可）
+/// Bin Indicates the path where the package is stored(binPath or binData just pass one of these values.)【bin包所在路径（binPath 或者 binData 2传一即可）】
 @property(nonatomic,strong) NSString *binPath;
 
-/// The version number
-/// 版本号
+/// The version number 【版本号】
 @property(nonatomic,copy) NSString *version;
 
-/// Data flow of the bin file(binPath or binData just pass one of these values.)
-/// bin文件的数据流（binPath 或者 binData 2传一即可）
+/// Data flow of the bin file(binPath or binData just pass one of these values.)【bin文件的数据流（binPath 或者 binData 2传一即可）】
 @property(nonatomic,strong) NSData *binData;
 
 
-/// set watch face id,max 32.   ==> watchFaceId.lenght <= 32
-/// 设置表盘id，最长32
+/// set watch face id,max 32【设置表盘id，最长32】
 @property(nonatomic,strong) NSString *watchFaceId;
 
-/// 海思ResId
+/// His resource id【海思ResId】
 @property(nonatomic,assign,readonly) NSInteger hisResId;
 
 
+/// Music Name
 @property(nonatomic,strong) NSString *musicName;
 
 
+/// jieli watch face name
 @property(nonatomic,readonly) NSString *jlWatchFaceName;
 
 
 
+/// init with his resource id
+/// - Parameter hisResId: his resource id
 - (instancetype )initWithHisResId:(NSInteger)hisResId ;
 
 
-/// init
+
+/// init with path
+/// - Parameters:
+///   - binPath: bin path
+///   - otaType: ota type
+///   - version: version
 + (EAFileModel *)eaInitWithPath:(NSString *)binPath otaType:(EAOtaRequestType )otaType version:(NSString *)version;
+
+/// init with data
+/// - Parameters:
+///   - binData: bin data
+///   - otaType: ota type
+///   - version: version
 + (EAFileModel *)eaInitWithData:(NSData *)binData otaType:(EAOtaRequestType )otaType version:(NSString *)version;
 
-
 /// init watch face file
-/// watchFaceId can nil 
+/// - Parameters:
+///   - binPath: bin path
+///   - version: version
+///   - watchFaceId: watch face id,can nil
 + (EAFileModel *)eaInitWatchFaceFileWithPath:(NSString *)binPath version:(NSString *)version watchFaceId:(NSString *)watchFaceId;
+
+/// init watch face data
+/// - Parameters:
+///   - binData: data
+///   - version: version
+///   - watchFaceId: watch face id,can nil
 + (EAFileModel *)eaInitWatchFaceFileWithData:(NSData *)binData version:(NSString *)version watchFaceId:(NSString *)watchFaceId;
 
 
 /// init His watch face file
+/// - Parameter binPath: path
 + (EAFileModel *)eaInitHisWatchFaceFileWithPath:(NSString *)binPath;
+
+/// init His watch face file
+/// - Parameter binData: data
 + (EAFileModel *)eaInitHisWatchFaceFileWithData:(NSData *)binData;
 
 
 /// init His Cus watch face file
+/// - Parameter binData: data
 + (EAFileModel *)eaInitHisCusWatchFaceFileWithData:(NSData *)binData;
+
+/// init His Cus watch face file
+/// - Parameter binPath: path
 + (EAFileModel *)eaInitHisCusWatchFaceFileWithPath:(NSString *)binPath;
 
 
-/// init
+
+/// init His Res
+/// - Parameter zipPath: zip path
 + (EAFileModel *)eaInitHisResWithPath:(NSString *)zipPath;
 
 
+/// init music
+/// - Parameters:
+///   - musicPath: music path
+///   - musicName: music name
 + (EAFileModel *)eaInitMusicWithPath:(NSString *)musicPath musicName:(NSString *)musicName;
 
+
+/// init jieli firmware file
+/// - Parameter binPath: path
 + (EAFileModel *)eaInitJlFirmwareFileWithPath:(NSString *)binPath;
+
+/// init jieli watch face file
+/// - Parameter binPath: path
 + (EAFileModel *)eaInitJlWatchFaceFileWithPath:(NSString *)binPath;
 
 
-/// Deprecated
-/// 弃用
+
+/// Initialize the file infos【初始化文件类型】
 + (EAFileModel *)allocInitWithPath:(NSString *)binPath otaType:(EAOtaRequestType )otaType version:(NSString *)version DEPRECATED_MSG_ATTRIBUTE("Please use \"eaInitWithPath: otaType: version:\"");
 
+/// NOT_ANALYSIS_FUNCTION
+/// 检查是否可以OTA表盘
 - (BOOL)checkCanOTAWatchFace;
+
 @end
 
 
 
-
+//  NOT_ANALYSIS_CLASS
 @interface EAOTAModel : EABaseModel
 
 
+/// OTA type
 @property(nonatomic,assign) EAOtaRequestType otaType;
 
+/// file path
 @property(nonatomic,strong) NSString *binPath;
 
+/// version
 @property(nonatomic,copy) NSString *version;
 
+/// file data
 @property(nonatomic,strong) NSData *binData;
 
+/// watch face id
 @property(nonatomic,strong) NSString *watchFaceId;
 
- ///当前ota Bin 包大小 单位 bytes）
+ /// data size
 @property(nonatomic,assign) NSInteger currentSize;
 
- ///当前 crc
+ /// crc
 @property(nonatomic,assign) uint16_t crc;
 
- ///当前 AGPS Data
+ /// AGPS Data
 @property(nonatomic,assign) NSData *agpsData;
 
- ///序号
+ /// number
 @property(nonatomic,assign) NSInteger number;
 
-/// 海思ResId
+/// His Res Id
 @property(nonatomic,assign) NSInteger hisResId;
 
 
@@ -166,6 +212,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 
 - (uint16_t )getHisWfCrcValueWithBinPath:(NSString *)binPath;
+
 /// 初始化OTA更新
 /// @param binPath binPath
 /// @param otaType EAOtaRequestType
@@ -176,7 +223,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @end
 
-
+//  NOT_ANALYSIS_CLASS
 @interface EAOTA : EABaseModel
 
  ///ota的所有数据包

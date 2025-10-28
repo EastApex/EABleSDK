@@ -10,14 +10,13 @@
 NS_ASSUME_NONNULL_BEGIN
 
 
-
 @interface EAPhoneOpsModel : EABaseModel
 
+/// Operation type【操作类型】
 @property(nonatomic, assign) EAPhoneOps eOps;
 
+/// Operation status【操作状态】
 @property(nonatomic, assign) EAPhoneOpsStatus eOpsStatus;
-
-
 
 
 @end

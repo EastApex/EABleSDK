@@ -13,7 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface EATemplateEnvironmentDataItem : EABaseBigDataModel
 
-/** 环境温度（单位摄氏度） */
+/// Ambient temperature (in degrees Celsius)【环境温度（单位摄氏度）】
 @property(nonatomic, assign) NSInteger environment;
 
 @end
@@ -22,6 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nonatomic, strong) NSMutableArray<EATemplateEnvironmentDataItem *> *sIndexArray;
 
+/// NOT_ANALYSIS_FUNCTION
 + (EATemplateEnvironmentData *)getBigData:(NSData *)data;
 @end
 

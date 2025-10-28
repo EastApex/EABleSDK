@@ -12,12 +12,10 @@ NS_ASSUME_NONNULL_BEGIN
 ///配速数据
 @interface EAStepPaceDataModel : EABigDataModel
 
-/// Pace value
-/// 配速值
+/// Pace value【配速值】
 @property(nonatomic, assign) NSInteger stepPaceValue;
 
-///  Whether it is mile pace; 0: kilometer pace 1:mile pace
-/// 是否为英里配速;  0: 公里配速 1:英里配速
+/// Whether it is mile pace; 0: kilometer pace 1:mile pace【是否为英里配速;  0: 公里配速 1:英里配速】
 @property(nonatomic, assign) NSInteger isMile;
 @end
 
@@ -25,6 +23,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nonatomic, strong) NSMutableArray<EAStepPaceDataModel*> *sIndexArray;
 
+/// NOT_ANALYSIS_FUNCTION
 + (EAStepPaceData *)getStepPaceData:(NSData *)data;
 
 

@@ -13,8 +13,7 @@ NS_ASSUME_NONNULL_BEGIN
 @interface EAStepFreqDataModel : EABigDataModel
 
 
-/// stride frequency
-/// 步频值
+/// stride frequency【步频值】
 @property(nonatomic, assign) NSInteger stepFreqValue;
 
 @end
@@ -23,6 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nonatomic, strong) NSMutableArray<EAStepFreqDataModel*> *sIndexArray;
 
+/// NOT_ANALYSIS_FUNCTION
 + (EAStepFreqData *)getStepFreqData:(NSData *)data;
 
 

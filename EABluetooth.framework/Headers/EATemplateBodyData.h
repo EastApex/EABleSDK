@@ -12,10 +12,10 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface EATemplateBobyDataItem : EABigDataModel
 
-/** 体温 （单位摄氏度） */
+/// Body temperature (in degrees Celsius)【体温 （单位摄氏度）】
 @property(nonatomic, assign) NSInteger body;
 
-/** 环境温度（单位摄氏度） */
+/// Ambient temperature (in degrees Celsius)【环境温度（单位摄氏度）】
 @property(nonatomic, assign) NSInteger environment;
 
 @end
@@ -24,6 +24,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nonatomic, strong) NSMutableArray<EATemplateBobyDataItem*> *sIndexArray;
 
+/// NOT_ANALYSIS_FUNCTION
 + (EATemplateBodyData *)getBigData:(NSData *)data;
 
 @end

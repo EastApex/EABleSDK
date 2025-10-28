@@ -12,8 +12,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface EARestingHeartRateModel : EABigDataModel
 
-/// heart rate
-/// 心率值
+/// heart rate【心率值】
 @property(nonatomic, assign) NSInteger  hrValue;
 
 @end
@@ -23,6 +22,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nonatomic, strong) NSMutableArray<EARestingHeartRateModel*> *sIndexArray;
 
+/// NOT_ANALYSIS_FUNCTION
 + (EARestingHeartRateDataModel *)getRestingHeartRateData:(NSData *)data;
 
 @end

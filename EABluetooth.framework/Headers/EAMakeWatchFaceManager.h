@@ -1,4 +1,4 @@
-//
+//  NEED_CLASS_ANALYSIS
 //  EAMakeWatchFaceManager.h
 //  EABluetooth
 //
@@ -17,7 +17,7 @@ NS_ASSUME_NONNULL_BEGIN
 @class EACusWatchFaceSetting;
 
 @interface EAMakeWatchFaceManager : NSObject
-
+/*
 /// I. There are currently 5 custom watch face styles
 /// 1.(deprecated) Two types of digital dial (black and white numbers) ==> Type1
 /// 2.2 Pointer dial (black and white pointer) ==> Type2
@@ -52,39 +52,55 @@ NS_ASSUME_NONNULL_BEGIN
 /// 1.Type 4和Type 5是高级自定义表盘，需要产品经理来规划并且需要UI设计师来设计。如果你的应用程序不需要这个，只需使用Type2 ~ 3。
 /// 2.如果手表的数字表盘不想要sdk内置的数字表盘样式，那么你需要使用type4来设置字体、颜色和位置来满足你的需求。
 /// 3.你可能需要花费1~2天来完成这个事情。
-
+*/
 
 #pragma mark - thumbnails【缩略图】
 
 /// Type2：Create thumbnail of pointer watch face【创建指针表盘缩略图】
-/// @return Thumbnail
+/// - Parameters:
+///   - image: image 【图片】
+///   - colorType: color type 【颜色类型】
 + (UIImage *)eaGetDefaultPointerThumbnailWithImage:(UIImage *)image colorType:(EACWFTimerColorType )colorType;
 
 /// Type3： Create thumbnail of default style digital watch face
-/// @return Thumbnail
+/// - Parameters:
+///   - image: image【图片】
+///   - color: color【颜色】
 + (UIImage *)eaGetDefaultNumberThumbnailWithImage:(UIImage *)image color:(UIColor *)color;
 
 /// Type4：Create a fully custom digital watch face thumbnail 【创建完全自定义数字表盘缩略图】
-/// @return Thumbnail
+/// - Parameters:
+///   - image: image【图片】
+///   - numberList: number style List【数字样式】
 + (UIImage *)eaGetNumberThumbnailWithImage:(UIImage *)image list:(NSArray <EACustomNumberWatchFaceModel *>*)numberList;
 
 /// Type5：Create a fully custom pointer watch face thumbnail 【创建完全自定义指针表盘缩略图】
-/// @return Thumbnail
+/// - Parameters:
+///   - image: image【图片】
+///   - pointerList: pointer style List【指针样式】
 + (UIImage *)eaGetPointerThumbnailWithImage:(UIImage *)image list:(NSArray <EACustomPointerWatchFaceModel *>*)pointerList ;
 
 
 /// Type2：Create thumbnail of pointer watch face【创建指针表盘缩略图】
-/// @return Thumbnail
+/// - Parameters:
+///   - image: image 【图片】
+///   - colorType: color type 【颜色类型】
+///   - scaleStyle: scale style 【刻度】
 + (UIImage *)eaGetDefaultPointerThumbnailWithImage:(UIImage *)image colorType:(EACWFTimerColorType )colorType scaleStyle:(EACWFPointerScaleStyle)scaleStyle;
 
 
+
+
 /// Type 6: Get the thumbnail of the custom watch face on the His platform
-/// @return Thumbnail
+/// - Parameter cusWatchFaceSetting: Custom Watch Face Setting 【自定义表盘样式】
 + (UIImage *)eaGetHisCusThumbnailWithCusWatchFaceSetting:(EACusWatchFaceSetting *)cusWatchFaceSetting;
 
 
 
 /// Type 7: Get the thumbnail of the Jerry watch face
+/// - Parameters:
+///   - image: image 【图片】
+///   - jlTimeStyle: jieli time style 【杰里时间样式】
 + (UIImage *)eaGetJieLiThumbnailWithImage:(UIImage *)image timeStyle:(EAJieLiCusWatchFaceSetTimeStyle )jlTimeStyle;
 
 
@@ -112,31 +128,82 @@ NS_ASSUME_NONNULL_BEGIN
 
 #pragma mark - watch face ota 【表盘OTA】
 /// Type2：Default style digital watch face【默认指针表盘】
+/// - Parameters:
+///   - image: image 【图片】
+///   - colorType: color type 【颜色类型】
+///   - watchFaceId: watch face Id
+///   - progress: progress
+///   - complete: complete
 + (NSInteger )eaOtaDefaultPointerWatchFaceWithImage:(UIImage *)image colorType:(EACWFTimerColorType )colorType watchFaceId:(NSString *)watchFaceId progress:(void (^)(CGFloat progress))progress complete:(OTACompleteBlock)complete;
 
 /// Type3：Default style digital watch face【默认数字表盘】
+/// - Parameters:
+///   - image: image 【图片】
+///   - color: color 【颜色】
+///   - watchFaceId: watch face Id
+///   - progress: progress
+///   - complete: complete
 + (NSInteger )eaOtaDefaultNumberWatchFaceWithImage:(UIImage *)image color:(UIColor *)color watchFaceId:(NSString *)watchFaceId progress:(void (^)(CGFloat progress))progress complete:(OTACompleteBlock)complete;
 
 /// Type4：Advanced custom digital watch face【高级自定义数字表盘】
+/// - Parameters:
+///   - image: image 【图片】
+///   - numberList:  number style List【数字样式】
+///   - watchFaceId: watch face Id
+///   - progress: progress
+///   - complete: complete
 + (NSInteger )eaOtaNumberWatchFaceWithImage:(UIImage *)image list:(NSArray <EACustomNumberWatchFaceModel *>*)numberList watchFaceId:(NSString *)watchFaceId progress:(void (^)(CGFloat progress))progress complete:(OTACompleteBlock)complete;
 
 /// Type5：Advanced custom pointer watch face【高级自定义指针表盘】
+/// - Parameters:
+///   - image: image 【图片】
+///   - pointerList: pointer style List【指针样式】
+///   - colorType: color type 【颜色类型】
+///   - watchFaceId: watch face Id
+///   - progress: progress
+///   - complete: complete
 + (NSInteger )eaOtaPointerWatchFaceWithImage:(UIImage *)image list:(NSArray <EACustomPointerWatchFaceModel *>*)pointerList colorType:(EACWFTimerColorType )colorType watchFaceId:(NSString *)watchFaceId progress:(void (^)(CGFloat progress))progress complete:(OTACompleteBlock)complete;
 
 
 /// Type2：Default style digital watch face【默认指针表盘】
+/// - Parameters:
+///   - image: image 【图片】
+///   - colorType: color type 【颜色类型】
+///   - scaleStyle: scale style 【刻度】
+///   - watchFaceId: watch face Id
+///   - progress: progress
+///   - complete: complete
 + (NSInteger )eaOtaDefaultPointerWatchFaceWithImage:(UIImage *)image colorType:(EACWFTimerColorType )colorType scaleStyle:(EACWFPointerScaleStyle)scaleStyle watchFaceId:(NSString *)watchFaceId progress:(void (^)(CGFloat progress))progress complete:(OTACompleteBlock)complete;
 
 /// Type5：Advanced custom pointer watch face【高级自定义指针表盘】
+/// - Parameters:
+///   - image: image 【图片】
+///   - pointerList: pointer style List【指针样式】
+///   - colorType: color type 【颜色类型】
+///   - scaleStyle: scale style 【刻度】
+///   - watchFaceId: watch face Id
+///   - progress: progress
+///   - complete: complete
 + (NSInteger )eaOtaPointerWatchFaceWithImage:(UIImage *)image list:(NSArray <EACustomPointerWatchFaceModel *>*)pointerList colorType:(EACWFTimerColorType )colorType scaleStyle:(EACWFPointerScaleStyle)scaleStyle watchFaceId:(NSString *)watchFaceId progress:(void (^)(CGFloat progress))progress complete:(OTACompleteBlock)complete;
 
 
 /// Type6:
+/// - Parameters:
+///   - cusWatchFaceSetting: Custom Watch Face Setting 【自定义表盘样式】
+///   - cusIdBlock: Custom Infomation
+///   - progress: progress
+///   - complete: complete
 + (NSInteger )eaOtaHisCusWatchFaceWithCusWatchFaceSetting:(EACusWatchFaceSetting *)cusWatchFaceSetting cusInfos:(void (^)(NSString * cusId,UIImage *thumbnail,UIImage *bgImage))cusIdBlock progress:(void (^)(CGFloat progress))progress complete:(OTACompleteBlock)complete;
 
 
 
 /// Type 7: OTA the JieLi watch face
+/// - Parameters:
+///   - image: image 【图片】
+///   - jlTimeStyle: jieli time style 【杰里时间样式】
+///   - cusIdBlock: Custom Infomation
+///   - progress: progress
+///   - complete: complete
 + (NSInteger )eaOTAJieLiWatchFaceWithImage:(UIImage *)image timeStyle:(EAJieLiCusWatchFaceSetTimeStyle )jlTimeStyle cusInfos:(void (^)(NSString * cusId,UIImage *thumbnail,UIImage *bgImage))cusIdBlock progress:(void (^)(CGFloat p))progress complete:(OTACompleteBlock)complete;
 
 
@@ -144,7 +211,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 
 
-+ (void)testJlConvertImage:(UIImage *)image;
+
 
 
 
@@ -207,7 +274,7 @@ NS_ASSUME_NONNULL_BEGIN
 + (NSInteger )eaOtaPointerWatchFaceWithImage:(UIImage *)image colorType:(EACWFTimerColorType )colorType scaleStyle :(EACWFPointerScaleStyle)scaleStyle watchFaceId:(NSString *)watchFaceId DEPRECATED_MSG_ATTRIBUTE("Please use \"eaOtaDefaultPointerWatchFaceWithImage: colorType: watchFaceId:\"");
 
 
-+ (UIImage *)testLoadSvg;
++ (UIImage *)testLoadSvg DEPRECATED_MSG_ATTRIBUTE();
 
 
 @end

@@ -11,16 +11,13 @@ NS_ASSUME_NONNULL_BEGIN
 
 @interface EASleepScoreModel : EABigDataModel
 
-/// 睡眠得分
-/// sleep score
+/// sleep score【睡眠得分】
 @property(nonatomic, assign) NSInteger sleepScore;
 
-/// 睡眠起始时间戳
-/// begin timeStamp
+/// begin timeStamp【睡眠起始时间戳】
 @property(nonatomic, assign) NSInteger beginTimeStamp;
 
-/// 睡眠停止时间戳
-/// end timeStamp
+/// end timeStamp【睡眠停止时间戳】
 @property(nonatomic, assign) NSInteger endTimeStamp;
 
 @end
@@ -29,6 +26,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nonatomic, strong) NSMutableArray<EASleepScoreModel*> *sIndexArray;
 
+/// NOT_ANALYSIS_FUNCTION
 + (EASleepScoreData *)getBigData:(NSData *)data;
 
 

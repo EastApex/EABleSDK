@@ -13,12 +13,10 @@ NS_ASSUME_NONNULL_BEGIN
 /// 压力数据
 @interface EAStressDataModel : EABigDataModel
 
-/// stess
-/// 压力 
+/// stess【压力】
 @property(nonatomic, assign) NSInteger stessValue;
 
-/// Stress data type
-/// 压力类型
+/// Stress data type【压力类型】
 @property(nonatomic, assign) EAStressDataType eType;
 
 @end
@@ -28,6 +26,7 @@ NS_ASSUME_NONNULL_BEGIN
 
 @property(nonatomic, strong) NSMutableArray<EAStressDataModel*> *sIndexArray;
 
+/// NOT_ANALYSIS_FUNCTION
 + (EAStressData *)getStressData:(NSData *)data;
 
 
