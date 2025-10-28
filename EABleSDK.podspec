@@ -7,7 +7,7 @@
 #
 
 Pod::Spec.new do |s|
-  s.name             = 'EAHisBleSDK'
+  s.name             = 'EABleSDK'
   s.version          = '1.1.25.3'
   s.summary          = 'A short description of EABluetooth.'
 
@@ -51,8 +51,6 @@ TODO: Add long description of the pod here.
 
 
   s.resource_bundles = {'EAWatchFace' => ['EAWatchFace.bundle/*']} #工程需要引入的bundle
-  s.ios.vendored_frameworks = ['EABluetooth.framework','SCompressLib.framework']
-
   s.vendored_frameworks = [
     'EABluetooth.framework',
     'SCompressLib.framework',
